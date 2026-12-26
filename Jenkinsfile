@@ -2,7 +2,14 @@ pipeline {
   agent any
   stages {
     stage('Build') {
-      steps { echo 'building the application...' }
+      when {
+        expression {
+          env.BUILD_NUMBER.toInteger() % 2 == 0
+        }
+      }
+      steps {
+        echo 'building the application...'
+      }
     }
     stage('Test') {
       when {
