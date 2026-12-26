@@ -10,7 +10,6 @@ pipeline {
         sh 'mvn package'
       }
     }
-    }
     stage('Test') {
       steps {
         echo 'testing the application...'
